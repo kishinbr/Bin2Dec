@@ -16,10 +16,40 @@ def ConversorBin2Dec(binario):
         return "Digite um numero binario valido"
     
 
+def ConversorDec2Bin(decimal):
+    binario = []
+    res = decimal
+    while True:
+        binario.append(res % 2)
+        res = res // 2
+
+        if res == 0:
+            break
+        
+    return ''.join(map(str, binario[::-1]))
+        
+
+while True:
+    try:
+        print("1 - Binario para Decimal")
+        print("2 - Decimal para Binario")
+        print("3 - Sair")
+        opc = int(input("Escolha oque quer converter: "))
+        if opc ==1 :
+            numero = (input("Digite um numero binario: "))
+            print(ConversorBin2Dec(numero))
+        elif opc ==2:
+            numero = int(input("Digite um numero: "))
+            print(ConversorDec2Bin(numero))
+        elif opc ==3:
+            print("Tchau")
+            break
+        else:
+            print("Escolha novamente")
+    except ValueError:
+        print("Digite um numero valido")
+  
 
 
 
 
-
-numero = (input("Digite um numero binario: "))
-print(ConversorBin2Dec(numero))
